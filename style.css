@@ -1,0 +1,182 @@
+    @font-face {
+      font-family: "CustomFont";
+      src: url("./Resources/shrift2.woff2") format("woff2");
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: "CustomFont", Arial, Helvetica, sans-serif;
+      cursor: url("./Resources/cursor32.png") 16 16, default;
+      background: black;
+    }
+
+    #page {
+      min-height: 100vh;
+      width: 100%;
+      background-image: url("./Resources/background.png");
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: contain;
+
+      display: grid;
+      grid-template-rows: 7vh 1fr 7vh; 
+      grid-template-columns: 100%;
+    }
+
+
+    .divider {
+      background: transparent;
+      z-index: 2;
+
+      display: grid;
+      align-items: center;
+      justify-content: end;
+      padding: 0 4% 0 0;
+    }
+
+    .textindiv {
+      color: #ECCFA3;
+      font-weight: bold;
+      font-size: large;
+    }
+
+
+    #mainbox {
+      background: transparent;
+      width: 100%;
+
+      display: grid;
+      grid-template-columns: 20% 1fr 20%;
+      grid-template-areas: "left center right";
+      align-items: stretch;
+    }
+
+    .leftsidebox {
+      grid-area: left;
+      box-sizing: border-box;
+      user-select: none;
+      background: transparent;
+      text-align: center;
+
+
+      border-right: 17px solid transparent;
+      border-image: url("./Resources/divider7.png");
+      border-image-slice: 40;
+      border-image-repeat: stretch;
+
+
+      display: grid;
+      grid-auto-rows: max-content;
+      justify-items: center;
+      row-gap: 12px;
+      padding: 16px 0 24px;
+    }
+
+    #menuname {
+      margin-top: 6px;
+      margin-bottom: 9px;
+      color: #ECCFA3;
+      font-size: 22px;
+    }
+
+    UL#menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;          
+      grid-auto-rows: max-content;
+      row-gap: 10px;
+      justify-items: center;
+      width: 100%;
+    }
+
+    li { color: #ECCFA3; user-select: none; }
+
+    a { -webkit-user-drag: none; }
+
+    img {
+      width: 135px;
+      height: 140px;
+      filter: grayscale(100%);
+      transition: filter 0.3s;
+      -webkit-user-drag: none;
+      display: block;
+      margin: 0 auto 4px;
+    }
+    img:hover { filter: grayscale(0%); }
+
+
+    .rightsidebox {
+      grid-area: right;
+      color: #ECCFA3;
+      line-height: 1.6;
+      background: transparent;
+      background-image: url("./Resources/housing.png");
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      padding: 0 3% 4% 3%;
+
+
+      display: grid;
+      place-items: center; 
+      text-align: center;
+      font-weight: bold;
+      font-size: 15px;
+      opacity: 0;
+      animation: fadeInUp .8s ease .2s both;
+    }
+
+    .rightimage { max-width: 28ch; }
+
+
+    #centerbox {
+      grid-area: center;
+      position: relative;
+
+
+      display: grid;
+      grid-template-rows: 1fr auto;
+      align-items: end; 
+    }
+
+    /* Анімації */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    #charactimageMaelle {
+      width: 100%;
+      height: 100%;
+      background-image: url("./Resources/maelleimagepetals3.png");
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      opacity: 0;
+      animation: fadeInUp 1s ease .2s both;
+    }
+
+    #charactername {
+      width: 100%;
+      min-height: 52px; 
+      color: #ECCFA3;
+      font-size: 27px;
+      font-weight: bold;
+
+      
+      display: grid;
+      place-items: center;
+
+      background-image: url("./Resources/Ultrawide%20Symetrical%20Blob.png");
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      opacity: 0;
+      animation: fadeInUp .8s ease both;
+    }
+
+
